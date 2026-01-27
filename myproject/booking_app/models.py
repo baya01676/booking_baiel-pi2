@@ -39,7 +39,7 @@ class Service (models. Model) :
 class Hotel(models.Model):
     hotel_name = models.CharField(max_length=50)
     country = models.ForeignKey(Country, on_delete=models.CASCADE)
-    city = models.ForeignKey(City, on_delete=models.CASCADE, related_name='hotels')  # ← Добавьте это!
+    city = models.ForeignKey(City, on_delete=models.CASCADE, related_name='hotels')
     street = models.CharField(max_length=100)
     postal_code = models.PositiveSmallIntegerField(verbose_name='почтовый индекс')
     hotel_stars = models.PositiveSmallIntegerField(choices=[(i, str(i)) for i in range(1, 6)])
